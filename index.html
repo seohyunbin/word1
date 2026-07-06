@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, minimum-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#eaf9fa" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="단어장" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>단어장</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Vocat 스타일 단어장</p>
+          <h1>단어장</h1>
+        </div>
+      </header>
+
+      <main class="app">
+        <section class="home-view" id="homeView" aria-label="홈">
+          <button class="menu-button" type="button" data-open-view="books">
+            <span class="menu-title">단어장</span>
+            <span class="menu-subtitle">만든 단어장을 보고 들어가기</span>
+          </button>
+          <button class="menu-button" type="button" data-open-view="add">
+            <span class="menu-title">단어장 추가</span>
+            <span class="menu-subtitle">이름과 언어를 새로 만들기</span>
+          </button>
+          <button class="menu-button" type="button" data-open-view="settings">
+            <span class="menu-title">설정</span>
+            <span class="menu-subtitle">아직 기능 없음</span>
+          </button>
+        </section>
+
+        <section class="panel-view hidden" id="booksView" aria-label="단어장 목록">
+          <div class="view-header">
+            <button class="back-button" type="button" data-go-home>뒤로</button>
+            <div>
+              <h2>단어장</h2>
+              <p>만든 단어장 목록</p>
+            </div>
+          </div>
+
+          <div class="empty-state" id="booksEmptyState">
+            아직 만든 단어장이 없어요.
+          </div>
+
+          <ul class="book-list" id="bookList" aria-live="polite"></ul>
+        </section>
+
+        <section class="panel-view hidden" id="addView" aria-label="단어장 추가">
+          <div class="view-header">
+            <button class="back-button" type="button" data-go-home>뒤로</button>
+            <div>
+              <h2>단어장 추가</h2>
+              <p>이름과 언어를 입력해 주세요</p>
+            </div>
+          </div>
+
+          <form id="bookForm" class="form-card">
+            <label>
+              <span>단어장 이름</span>
+              <input id="bookNameInput" type="text" placeholder="예: 토익 단어장" autocomplete="off" required />
+            </label>
+            <label>
+              <span>언어</span>
+              <input id="bookLanguageInput" type="text" placeholder="예: 영어" autocomplete="off" required />
+            </label>
+            <button class="primary-button" type="submit">저장</button>
+          </form>
+        </section>
+
+        <section class="panel-view hidden" id="settingsView" aria-label="설정">
+          <div class="view-header">
+            <button class="back-button" type="button" data-go-home>뒤로</button>
+            <div>
+              <h2>설정</h2>
+              <p>아직 기능이 없어요</p>
+            </div>
+          </div>
+
+          <div class="empty-state">나중에 설정 기능을 붙일 수 있어요.</div>
+        </section>
+
+        <section class="panel-view hidden" id="detailView" aria-label="단어장 상세">
+          <div class="view-header">
+            <button class="back-button" type="button" data-back-to-books>뒤로</button>
+            <div>
+              <h2 id="detailTitle">단어장</h2>
+              <p id="detailMeta"></p>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-row">
+              <span>단어 수</span>
+              <strong id="detailCount">0</strong>
+            </div>
+            <div class="detail-empty">
+              아직 단어 추가 기능은 다음 단계예요.
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="menu-popover hidden" id="bookMenu" role="menu" aria-label="단어장 메뉴">
+        <button type="button" data-menu-action="edit">수정</button>
+        <button type="button" data-menu-action="delete">삭제</button>
+      </div>
+    </div>
+
+    <template id="bookTemplate">
+      <li class="book-item">
+        <button class="book-main" type="button">
+          <div class="book-copy">
+            <strong class="book-name"></strong>
+            <div class="book-meta">
+              <span class="book-language"></span>
+              <span class="book-count"></span>
+            </div>
+          </div>
+        </button>
+        <button class="more-button" type="button" aria-label="단어장 메뉴">⋮</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
